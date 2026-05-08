@@ -1,0 +1,39 @@
+@model WebsiteBanHang.Models.Order
+
+@{
+    ViewData["Title"] = "Sửa Đơn hàng";
+}
+
+<form method="post">
+    <input asp-for="Id" hidden />
+    <input asp-for="UserId" hidden />
+    <input asp-for="OrderDate" hidden />
+    <input asp-for="TotalPrice" hidden />
+
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Cập nhật Đơn hàng</h2>
+            <hr />
+        </div>
+        <div class="mb-3">
+            <label asp-for="ShippingAddress">Địa chỉ giao hàng</label>
+            <input asp-for="ShippingAddress" class="form-control" />
+            <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Notes">Ghi chú</label>
+            <textarea asp-for="Notes" rows="3" class="form-control"></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:150px">Cập nhật</button>
+        <a asp-controller="Order" asp-action="Index" class="btn btn-secondary" style="width:150px">
+            Quay lại danh sách
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

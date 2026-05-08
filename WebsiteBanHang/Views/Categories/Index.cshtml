@@ -1,0 +1,82 @@
+@model IEnumerable<WebsiteBanHang.Models.Category>
+
+@{
+    ViewData["Title"] = "Danh sách danh mục";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 text-center text-md-start">
+        <h2 class="fw-bold text-dark mb-0">
+            <i class="bi bi-grid-fill me-2 text-primary"></i>Danh mục sản phẩm
+        </h2>
+        @if (User.IsInRole(SD.Role_Admin))
+        {
+            <a asp-controller="Categories" asp-action="Add" class="btn btn-primary shadow-sm">
+                <i class="bi bi-plus-lg me-1"></i>Thêm danh mục
+            </a>
+        }
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 transition-hover text-center p-4">
+                        <div class="bg-primary bg-opacity-10 rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="bi bi-tag-fill text-primary fs-1"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-3">@item.Name</h4>
+                        
+                        <div class="mt-auto d-grid gap-2">
+                            <a asp-controller="Categories" asp-action="Display" asp-route-id="@item.Id" class="btn btn-outline-primary rounded-pill">
+                                Xem chi tiết
+                            </a>
+                            
+                            @if (User.IsInRole(SD.Role_Admin))
+                            {
+                                <div class="d-flex gap-2 justify-content-center mt-2">
+                                    <a asp-controller="Categories" asp-action="Update" asp-route-id="@item.Id" class="btn btn-sm btn-light text-warning shadow-none" title="Sửa">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-controller="Categories" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-light text-danger shadow-none" title="Xóa">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="display-1 text-muted mb-4 opacity-50">
+                <i class="bi bi-collection"></i>
+            </div>
+            <h3 class="text-muted">Chưa có danh mục nào được tạo.</h3>
+            @if (User.IsInRole(SD.Role_Admin))
+            {
+                <a asp-controller="Categories" asp-action="Add" class="btn btn-primary mt-3 px-4 py-2 rounded-pill">Tạo danh mục ngay</a>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .transition-hover {
+        transition: all 0.3s ease-in-out;
+    }
+    
+    .transition-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12) !important;
+    }
+
+    .btn-light:hover {
+        background-color: #f1f3f5;
+    }
+</style>

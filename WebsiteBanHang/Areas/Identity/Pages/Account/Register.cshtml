@@ -1,0 +1,119 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4 shadow-sm border-0 rounded-4 mt-4">
+            <h1 class="text-center mb-4">Tạo tài khoản mới</h1>
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.FullName" class="form-control" placeholder="" />
+                            <label asp-for="Input.FullName"></label>
+                            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="" />
+                            <label asp-for="Input.Email"></label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3 position-relative">
+                            <input asp-for="Input.Password" id="passwordInput" class="form-control" autocomplete="new-password" aria-required="true" placeholder="" />
+                            <label asp-for="Input.Password"></label>
+                            <span class="position-absolute eye-icon" onclick="togglePassword('passwordInput', 'eyeIcon1')">
+                                <i id="eyeIcon1" class="bi bi-eye-slash"></i>
+                            </span>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3 position-relative">
+                            <input asp-for="Input.ConfirmPassword" id="confirmPasswordInput" class="form-control" autocomplete="new-password" aria-required="true" placeholder="" />
+                            <label asp-for="Input.ConfirmPassword"></label>
+                            <span class="position-absolute eye-icon" onclick="togglePassword('confirmPasswordInput', 'eyeIcon2')">
+                                <i id="eyeIcon2" class="bi bi-eye-slash"></i>
+                            </span>
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.PhoneNumber" class="form-control" placeholder="" />
+                            <label asp-for="Input.PhoneNumber"></label>
+                            <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Age" class="form-control" placeholder="" />
+                            <label asp-for="Input.Age"></label>
+                            <span asp-validation-for="Input.Age" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Address" class="form-control" placeholder="" />
+                    <label asp-for="Input.Address"></label>
+                    <span asp-validation-for="Input.Address" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <select asp-for="Input.Role" asp-items="@Model.RoleList" class="form-select">
+                        <option disabled selected>-Chọn Role-</option>
+                    </select>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Đăng ký</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .eye-icon {
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        cursor: pointer;
+        z-index: 10;
+        color: #6c757d;
+        font-size: 1.2rem;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePassword(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(iconId);
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                eyeIcon.classList.remove("bi-eye-slash");
+                eyeIcon.classList.add("bi-eye");
+            } else {
+                passwordInput.type = "password";
+                eyeIcon.classList.remove("bi-eye");
+                eyeIcon.classList.add("bi-eye-slash");
+            }
+        }
+    </script>
+}

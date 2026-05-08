@@ -1,0 +1,34 @@
+## [Visual Studio]
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## [Visual Studio Code]
+.vscode/
+
+## [macOS]
+.DS_Store
+
+## [Build results]
+[Pp]ublish/
+
+## [User-specific files]
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## [Entity Framework]
+*.db
+*.sqlite
+
+## [Node - if any]
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

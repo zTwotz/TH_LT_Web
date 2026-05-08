@@ -1,0 +1,55 @@
+@model int
+@{
+    ViewData["Title"] = "Đơn hàng hoàn tất - WebsiteBanHang";
+}
+
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-4 p-5 animate__animated animate__zoomIn">
+                <div class="mb-4">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                        <i class="bi bi-check-lg display-4"></i>
+                    </div>
+                </div>
+                
+                <h2 class="fw-bold text-success mb-3">Đặt Hàng Thành Công!</h2>
+                <p class="lead text-muted mb-4">
+                    Cảm ơn bạn đã tin tưởng mua sắm tại <strong>WEBSITEBH</strong>. Đơn hàng của bạn đã được tiếp nhận và đang trong quá trình xử lý.
+                </p>
+                
+                <div class="bg-light rounded-3 p-4 mb-4">
+                    <p class="mb-1 text-muted">Mã đơn hàng của bạn:</p>
+                    <h4 class="fw-bold text-dark">#ORD-@Model.ToString("D6")</h4>
+                </div>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                        <i class="bi bi-house-door me-2"></i>Về trang chủ
+                    </a>
+                    <a asp-controller="Order" asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+                        Xem đơn hàng
+                    </a>
+                </div>
+            </div>
+            
+            <p class="text-muted mt-4">
+                Một email xác nhận đã được gửi đến địa chỉ email của bạn. Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ hotline: <span class="text-primary fw-bold">1900 1234</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .animate__animated {
+        animation-duration: 0.8s;
+        animation-fill-mode: both;
+    }
+    
+    @@keyframes zoomIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    
+    .animate__zoomIn { animation-name: zoomIn; }
+</style>

@@ -1,0 +1,41 @@
+@model IEnumerable<WebsiteBanHang.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Danh sách Nhân viên";
+}
+
+<div class="container p-3">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Danh sách Nhân viên</h2>
+        </div>
+    </div>
+
+    <br /><br />
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <table class="table table-hover" style="width:100%">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th class="py-3">Họ tên</th>
+                        <th class="py-3">Email</th>
+                        <th class="py-3">Số điện thoại</th>
+                        <th class="py-3">Địa chỉ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="align-middle">@user.FullName</td>
+                            <td class="align-middle">@user.Email</td>
+                            <td class="align-middle">@user.PhoneNumber</td>
+                            <td class="align-middle">@user.Address</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

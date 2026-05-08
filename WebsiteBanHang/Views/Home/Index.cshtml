@@ -1,0 +1,112 @@
+@model IEnumerable<WebsiteBanHang.Models.Product>
+@{
+    ViewData["Title"] = "Trang Chủ - WebsiteBanHang";
+}
+
+<div class="container-fluid p-0">
+    <!-- Hero Section -->
+    <div class="bg-primary text-white py-5 mb-5 rounded-4 shadow-lg overflow-hidden position-relative" style="background: linear-gradient(135deg, #0d6efd 0%, #00d2ff 100%);">
+        <div class="row align-items-center py-5 px-4 h-100">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h1 class="display-3 fw-bold mb-3 animate__animated animate__fadeInLeft">Khám Phá Công Nghệ Mới</h1>
+                <p class="lead mb-4 opacity-75 animate__animated animate__fadeInLeft animate__delay-1s">
+                    Chào mừng bạn đến với WEBSITEBH - Nơi cung cấp các sản phẩm công nghệ chính hãng với giá tốt nhất thị trường.
+                </p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start animate__animated animate__fadeInUp animate__delay-2s">
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-light btn-lg px-5 py-3 fw-bold shadow-sm">
+                        Mua Sắm Ngay <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a asp-controller="Categories" asp-action="Index" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold">
+                        Khám Phá Danh Mục
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center animate__animated animate__zoomIn">
+                <i class="bi bi-laptop text-white" style="font-size: 15rem; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));"></i>
+            </div>
+        </div>
+        
+        <!-- Subtle background shapes -->
+        <div class="position-absolute bottom-0 start-0 w-100 opacity-25" style="z-index: 0PointerEvents: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#ffffff" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,213.3C672,224,768,224,864,208C960,192,1056,160,1152,149.3C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container py-4">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm transition-hover">
+                    <div class="feature-icon-small bg-primary bg-gradient text-white rounded-3 mb-3 mx-auto shadow-sm" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-truck fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">Giao Hàng Nhanh</h5>
+                    <p class="text-muted mb-0">Miễn phí giao hàng cho tất cả các đơn hàng trên $200.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm transition-hover">
+                    <div class="feature-icon-small bg-success bg-gradient text-white rounded-3 mb-3 mx-auto shadow-sm" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-patch-check fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">Hàng Chính Hãng</h5>
+                    <p class="text-muted mb-0">Cam kết 100% sản phẩm chính hãng, bảo hành dài hạn.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm transition-hover">
+                    <div class="feature-icon-small bg-warning bg-gradient text-white rounded-3 mb-3 mx-auto shadow-sm" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-headset fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">Hỗ Trợ 24/7</h5>
+                    <p class="text-muted mb-0">Đội ngũ hỗ trợ chuyên nghiệp, sẵn sàng giải đáp mọi thắc mắc.</p>
+                </div>
+            </div>
+        </div>
+    <!-- Products Section -->
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0"><i class="bi bi-stars text-warning me-2"></i>Sản Phẩm Mới Nhất</h2>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                Xem tất cả <i class="bi bi-chevron-right ms-1"></i>
+            </a>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4 animate__animated animate__fadeInUp animate__delay-1s">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 transition-hover overflow-hidden">
+                        <div class="position-relative">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://placehold.co/600x400?text=No+Image" : item.ImageUrl)" 
+                                 class="card-img-top" alt="@item.Name" 
+                                 style="height: 220px; object-fit: cover;">
+                            @if (item.Price < 1000000) {
+                                <span class="position-absolute top-0 start-0 m-3 badge bg-danger rounded-pill shadow-sm">Hot</span>
+                            }
+                            <a asp-controller="Product" asp-action="Display" asp-route-id="@item.Id" class="stretched-link"></a>
+                        </div>
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title fw-bold text-dark text-truncate mb-2" title="@item.Name">
+                                @item.Name
+                            </h5>
+                            <p class="text-muted small mb-3 text-truncate">
+                                @item.Description
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="text-primary fw-bold fs-5">$@item.Price.ToString("N0")</span>
+                                <a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-productId="@item.Id" asp-route-quantity="1" 
+                                   class="btn btn-primary btn-sm rounded-pill px-3 py-1 shadow-sm position-relative ajax-add-to-cart" style="z-index: 2;">
+                                    <i class="bi bi-cart-plus me-1"></i> Thêm
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

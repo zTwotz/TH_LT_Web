@@ -1,0 +1,51 @@
+@model WebsiteBanHang.Models.Order
+
+@{
+    ViewData["Title"] = "Thanh toán - WebsiteBanHang";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 animate__animated animate__fadeInUp">
+                <h2 class="fw-bold mb-4 text-center">Xác nhận đơn hàng</h2>
+                
+                <form asp-action="Checkout" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="ShippingAddress" class="form-label fw-semibold">Địa chỉ giao hàng</label>
+                        <textarea asp-for="ShippingAddress" class="form-control rounded-3" rows="3" placeholder="Nhập địa chỉ nhận hàng chi tiết..." required></textarea>
+                        <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-semibold">Ghi chú (Tùy chọn)</label>
+                        <textarea asp-for="Notes" class="form-control rounded-3" rows="2" placeholder="Ví dụ: Giao vào giờ hành chính, gọi trước khi đến..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="alert alert-info border-0 rounded-3 shadow-sm d-flex align-items-center mb-5" role="alert">
+                        <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                        <div>
+                            Vui lòng kiểm tra lại thông tin đơn hàng trong giỏ hàng trước khi nhấn nút "Đặt hàng".
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm py-3">
+                            <i class="bi bi-cart-check me-2"></i>Đặt hàng
+                        </button>
+                        <a asp-action="Index" class="btn btn-link text-muted mt-2">
+                            Quay lại giỏ hàng
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,30 @@
+@model WebsiteBanHang.Models.Order
+
+@{
+    ViewData["Title"] = "Xóa Đơn hàng";
+}
+
+<form method="post" asp-action="Delete">
+    <input asp-for="Id" hidden />
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Xóa Đơn hàng</h2>
+            <hr />
+        </div>
+        <div class="alert alert-danger">
+            Bạn có chắc chắn muốn xóa đơn hàng này không? Xin lưu ý thao tác này không thể hoàn tác.
+        </div>
+        <div class="mb-3">
+            <label>Mã Đơn</label>
+            <input asp-for="Id" disabled class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label>Tổng Tiền</label>
+            <input asp-for="TotalPrice" disabled class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-danger" style="width:150px">Xóa</button>
+        <a asp-controller="Order" asp-action="Index" class="btn btn-secondary" style="width:150px">
+            Quay lại danh sách
+        </a>
+    </div>
+</form>
