@@ -1,0 +1,59 @@
+@model TrafficViolationMVC.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Xóa vi phạm";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white py-3">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-exclamation-triangle-fill"></i> Xác nhận xóa vi phạm</h4>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <h5 class="text-danger mb-4">Bạn có chắc chắn muốn xóa vĩnh viễn bản ghi vi phạm này?</h5>
+                    
+                    <div class="row text-start mb-4 bg-light p-3 rounded">
+                        <div class="col-sm-4 text-muted small fw-bold text-uppercase">Biển số xe</div>
+                        <div class="col-sm-8 fw-bold">@Model.BienSoXe</div>
+                        
+                        <div class="col-sm-4 text-muted small fw-bold text-uppercase mt-2">Thời gian</div>
+                        <div class="col-sm-8">@Model.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</div>
+                        
+                        <div class="col-sm-4 text-muted small fw-bold text-uppercase mt-2">Nội dung</div>
+                        <div class="col-sm-8 text-break">@Model.NoiDung</div>
+                    </div>
+
+                    @if (Model.VehicleImages != null && Model.VehicleImages.Any())
+                    {
+                        <div class="mb-4">
+                            <p class="text-muted small fw-bold text-uppercase mb-2 text-start">Bằng chứng liên quan (@Model.VehicleImages.Count ảnh)</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var img in Model.VehicleImages)
+                                {
+                                    <div class="border rounded overflow-hidden" style="width: 80px; height: 80px;">
+                                        <img src="@img.ImagePath" class="w-100 h-100 object-fit-cover" alt="Evidence" />
+                                    </div>
+                                }
+                            </div>
+                            <div class="alert alert-warning mt-3 py-2 small">
+                                <i class="bi bi-info-circle-fill"></i> Toàn bộ tệp hình ảnh đính kèm sẽ bị xóa hoàn toàn khỏi máy chủ.
+                            </div>
+                        </div>
+                    }
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">Hủy bỏ</a>
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="Id" />
+                            <button type="submit" class="btn btn-danger btn-lg px-5 shadow-sm">
+                                <i class="bi bi-trash-fill"></i> Xác nhận xóa
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,113 @@
+@model TrafficViolationMVC.ViewModels.VehicleProcessViewModel
+
+@{
+    ViewData["Title"] = "Xử lý phản ánh vi phạm";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Evidence Sidebar -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-images"></i> Album bằng chứng</h5>
+                    <span class="badge bg-secondary">@Model.CurrentImages.Count ảnh</span>
+                </div>
+                <div class="card-body bg-light p-3">
+                    @if (Model.CurrentImages != null && Model.CurrentImages.Any())
+                    {
+                        <div class="row g-3">
+                            @foreach (var img in Model.CurrentImages)
+                            {
+                                <div class="col-6 position-relative">
+                                    <div class="ratio ratio-4x3 border rounded overflow-hidden shadow-sm bg-white">
+                                        <img src="@img.ImagePath" class="object-fit-contain" alt="Evidence" />
+                                    </div>
+                                    @if (img.IsMain)
+                                    {
+                                        <span class="position-absolute top-0 start-0 badge bg-success m-2 shadow-sm">Chính</span>
+                                    }
+                                    <form asp-action="DeleteImage" asp-route-id="@img.Id" asp-route-redirectAction="Process" method="post" 
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa ảnh này?');"
+                                          class="position-absolute top-0 end-0 m-2">
+                                        <button type="submit" class="btn btn-danger btn-sm rounded-circle shadow-sm" title="Xóa ảnh">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-image display-1"></i>
+                            <p>Không có bằng chứng hình ảnh</p>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-white py-3 border-top">
+                    <div class="mb-0">
+                        <label asp-for="NewImageFiles" class="form-label small fw-bold text-uppercase text-muted">Bổ sung hình ảnh mới</label>
+                        <input asp-for="NewImageFiles" form="processForm" class="form-control form-control-sm" type="file" multiple accept=".jpg,.jpeg,.png" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Form -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-warning text-dark py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-pencil-square"></i> Kiểm duyệt và cập nhật thông tin</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Process" id="processForm" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="BienSoXe" class="form-label fw-bold"></label>
+                            <input asp-for="BienSoXe" class="form-control form-control-lg border-warning" />
+                            <span asp-validation-for="BienSoXe" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label asp-for="VehicleTypeId" class="form-label fw-bold"></label>
+                                <select asp-for="VehicleTypeId" class="form-select" asp-items="ViewBag.VehicleTypeId"></select>
+                                <span asp-validation-for="VehicleTypeId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="ThoiGianViPham" class="form-label fw-bold"></label>
+                                <input asp-for="ThoiGianViPham" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="ThoiGianViPham" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="NoiDung" class="form-label fw-bold"></label>
+                            <textarea asp-for="NoiDung" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="NoiDung" class="text-danger small"></span>
+                        </div>
+
+                        <div class="alert alert-info py-2">
+                            <i class="bi bi-check-circle-fill"></i> Sau khi bấm <strong>Xác nhận xử lý</strong>, trạng thái sẽ tự động chuyển sang <strong>Đã xử lý</strong>.
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">Hủy bỏ</a>
+                            <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">
+                                <i class="bi bi-check-lg"></i> Xác nhận xử lý
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

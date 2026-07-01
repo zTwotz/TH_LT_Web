@@ -1,0 +1,83 @@
+@model TrafficViolationMVC.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Chi tiết vi phạm";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Main Info -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0"><i class="bi bi-info-circle"></i> Chi tiết vi phạm - @Model.BienSoXe</h3>
+                        @if (Model.TrangThai)
+                        {
+                            <span class="badge bg-success shadow-sm">Đã xử lý</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger shadow-sm">Chưa xử lý</span>
+                        }
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-sm-4 text-muted small fw-bold text-uppercase">Loại phương tiện</div>
+                        <div class="col-sm-8 fw-bold text-primary">@Model.VehicleType?.Name</div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-sm-4 text-muted small fw-bold text-uppercase">Thời gian vi phạm</div>
+                        <div class="col-sm-8">@Model.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-sm-4 text-muted small fw-bold text-uppercase">Nội dung vi phạm</div>
+                        <div class="col-sm-8">@Model.NoiDung</div>
+                    </div>
+                    
+                    <hr class="my-4" />
+                    
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách</a>
+                        @if (!Model.TrangThai && User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Process" asp-route-id="@Model.Id" class="btn btn-warning">Xử lý ngay</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Gallery -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-images"></i> Album bằng chứng</h5>
+                </div>
+                <div class="card-body p-3 bg-light">
+                    @if (Model.VehicleImages != null && Model.VehicleImages.Any())
+                    {
+                        <div class="row g-2">
+                            @foreach (var img in Model.VehicleImages)
+                            {
+                                <div class="col-6">
+                                    <a href="@img.ImagePath" target="_blank" class="d-block border rounded overflow-hidden shadow-sm bg-white ratio ratio-1x1 mb-2">
+                                        <img src="@img.ImagePath" class="object-fit-cover" alt="Evidence" />
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4 text-muted small">
+                            <i class="bi bi-image display-4 mb-2"></i>
+                            <p>Không có hình ảnh đính kèm</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

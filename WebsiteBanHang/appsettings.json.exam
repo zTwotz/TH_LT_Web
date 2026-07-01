@@ -1,0 +1,12 @@
+{
+    "ConnectionStrings": {
+        "DefaultConnection": "Server=YOUR_SERVER_IP_OR_HOSTNAME;Database=WebBanHang_Lab03;User Id=sa;Password=YOUR_PASSWORD_HERE;Encrypt=True;TrustServerCertificate=True"
+    },
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*"
+}

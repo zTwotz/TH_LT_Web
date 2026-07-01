@@ -1,2 +1,5 @@
 Nguyễn Ngọc Tình - 2380614851
+gmail: nguyenngoctinh011258@gmail.com
+face: https://www.facebook.com/nguyen.tinh.754402
+
 dotnet restore && dotnet build && dotnet run

@@ -1,95 +1,121 @@
-# 🛒 WebsiteBanHang - E-Commerce Solution
+# 🛒 WebsiteBanHang
+**The Modern E-Commerce Foundation on ASP.NET Core 9.0**
 
-A modern, robust e-commerce web application built using **ASP.NET Core MVC**. This project provides a full-featured platform for managing products, categories, and a seamless shopping experience for customers.
+![.NET Version](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet)
+![Entity Framework Core](https://img.shields.io/badge/EF_Core-9.0-388E3C?style=for-the-badge&logo=nuget)
+![ASP.NET Core Identity](https://img.shields.io/badge/Identity-Secure-blue?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Educational-green?style=for-the-badge)
 
----
-
-## 👤 Author Information
-- **Full Name:** Nguyễn Ngọc Tình
-- **Student ID:** 2380614851
-- **Project Context:** HKII - Năm 3 | Lập Trình Web (Buổi 3)
-
----
-
-## 🚀 Features
-
-### 🛍️ For Customers
-- **Product Catalog:** Browse products by category with high-quality images and detailed descriptions.
-- **Shopping Cart:** Add, remove, and update item quantities in a dynamic shopping cart.
-- **Search & Filter:** Easily find products based on categories.
-
-### 🔐 For Administrators
-- **Admin Dashboard:** Located in the `Admin` area for comprehensive site management.
-- **Product Management:** CRUD operations for products (Create, Read, Update, Delete).
-- **Category Management:** Organize products into logical categories.
-- **Identity System:** Secure authentication and authorization using ASP.NET Core Identity.
+WebsiteBanHang is a full-featured, enterprise-ready e-commerce web application engineered with the latest **ASP.NET Core 9.0 MVC** architecture. Designed for both seamless customer shopping experiences and robust administrative control, this project serves as a comprehensive boilerplate for modern .NET web development.
 
 ---
 
-## 🛠️ Tech Stack
-- **Framework:** [ASP.NET Core 8.0/9.0 MVC](https://dotnet.microsoft.com/en-us/apps/aspnet/mvc)
-- **Database ORM:** Entity Framework Core
-- **Authentication:** ASP.NET Core Identity
-- **Frontend:** Razor Pages, HTML5, CSS3, JavaScript
-- **Styling:** Bootstrap (integrated in `wwwroot`)
+## 🌟 Why WebsiteBanHang?
+
+- **Built for Scale:** Leverages the Repository Pattern and MVC architecture for clean separation of concerns.
+- **Secure by Default:** Integrates ASP.NET Core Identity for robust authentication and Role-Based Access Control (RBAC).
+- **Modern Stack:** Harnesses the power of .NET 9.0 and Entity Framework Core 9.0, supporting both SQL Server and SQLite.
 
 ---
 
-## 📂 Project Structure
+## ✨ Core Features
+
+### 🛍️ Customer Experience
+- **Dynamic Product Catalog:** Intuitive product browsing with category filtering and high-quality image rendering.
+- **Real-Time Shopping Cart:** Seamlessly add, remove, and modify item quantities.
+- **Frictionless Authentication:** Secure user registration and login workflows.
+
+### 🔐 Administrative Control (`/Admin`)
+- **Inventory Management:** Full CRUD (Create, Read, Update, Delete) capabilities for products.
+- **Taxonomy & Categories:** Structure inventory into logical, easy-to-navigate hierarchies.
+- **Access Management:** Ensure backend dashboards remain secure with strict RBAC rules.
+
+---
+
+## 🏗️ Architecture & Structure
+
+The codebase is organized following standard MVC paradigms coupled with the Repository Pattern, ensuring maintainability and testability.
+
 ```text
 WebsiteBanHang/
-├── Areas/              # Specialized modules (Admin, Identity)
-├── Controllers/        # Business logic handlers
-├── Models/             # Data structures and entities
-├── Views/              # UI templates (Razor)
-├── Repositories/       # Data access layer
-├── Migrations/         # Database schema versions
-├── wwwroot/            # Static assets (images, css, js)
-└── Program.cs          # Application entry point & configuration
+├── Areas/              # Isolated routing modules (e.g., Admin Dashboard, Identity)
+├── Controllers/        # HTTP request handlers and business logic coordination
+├── Models/             # Domain entities and EF Core database schemas
+├── Repositories/       # Data Access Layer abstracting EF Core operations
+├── Views/              # Razor templates for responsive user interfaces
+├── Migrations/         # EF Core database schema versioning
+├── wwwroot/            # Static assets (CSS, JS, Images, Bootstrap)
+└── Program.cs          # Application entry point & Dependency Injection setup
 ```
 
 ---
 
-## 🏁 Getting Started
+## 🚀 Getting Started
 
-### Prerequisites
-- [.NET SDK](https://dotnet.microsoft.com/download) installed.
-- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) or LocalDB.
+Follow these steps to deploy the application locally in minutes.
 
-### Installation & Run
-1. **Clone the repository:**
+### 📋 Prerequisites
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download)
+- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) (or SQL Server Express)
+
+### 💻 Installation Guide
+
+1. **Clone the Repository:**
    ```bash
    git clone <repository-url>
-   ```
-2. **Navigate to the project directory:**
-   ```bash
    cd WebsiteBanHang
    ```
-3. **Restore dependencies:**
+
+2. **Restore Dependencies:**
    ```bash
    dotnet restore
    ```
-4. **Build the project:**
+
+3. **Configure the Environment:**
+   > [!IMPORTANT]
+   > For security, the active `appsettings.json` is excluded from version control. You must generate it from the provided template.
+
+   Initialize your local configuration:
+   ```bash
+   cd WebsiteBanHang
+   cp appsettings.json.exam appsettings.json
+   ```
+   *Edit `appsettings.json` and inject your SQL Server credentials into the `DefaultConnection` string.*
+
+4. **Initialize the Database:**
+   Apply EF Core migrations to build the schema:
+   ```bash
+   dotnet ef database update
+   ```
+
+5. **Launch the Application:**
    ```bash
    dotnet build
+   dotnet run
    ```
-5. **Run the application:**
-   ```bash
-   dotnet run --project WebsiteBanHang
-   ```
-   The app will typically be available at `https://localhost:5001` or `http://localhost:5000`.
+   *The application will boot on `http://localhost:5000` or `https://localhost:5001`.*
 
 ---
 
-## 🧹 Maintenance
-To keep the project lightweight, use the included cleanup script:
-1. **Run the cleanup script:**
-   ```bash
-   ./cleanup.sh
-   ```
-   *This will remove `bin/`, `obj/`, `.vs/`, and `.DS_Store` files.*
+## 🧹 Maintenance Utilities
+
+A cleanup script is included to sanitize the project directory (ideal before zipping or submitting code).
+
+**macOS / Linux:**
+```bash
+./cleanup.sh
+```
+> [!NOTE]
+> This command safely purges `bin/`, `obj/`, `.vs/`, and macOS `.DS_Store` artifacts without touching source code.
 
 ---
 
-## 📝 License
-This project is for educational purposes as part of the Web Programming course.
+## 👨‍💻 About the Author
+
+**Nguyễn Ngọc Tình**
+- **ID:** 2380614851
+- **Context:** Web Programming (Lập Trình Web) - Semester II, Year 3
+- **Contact:** [nguyenngoctinh011258@gmail.com](mailto:nguyenngoctinh011258@gmail.com) | [Facebook](https://www.facebook.com/nguyen.tinh.754402)
+
+---
+*Developed for educational purposes under the Web Programming curriculum.*

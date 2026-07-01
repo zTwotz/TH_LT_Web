@@ -1,0 +1,30 @@
+@model TrafficViolationMVC.Models.VehicleType
+
+@{
+    ViewData["Title"] = "Xóa loại phương tiện";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Xác nhận xóa?</h4>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">Bạn có chắc chắn muốn xóa mã số <strong>@Model.Id</strong> - <strong>@Model.Name</strong>?</p>
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle"></i> Hành động này sẽ gây lỗi nếu đang có phương tiện thuộc loại này.
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex gap-2">
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+                    </form>
+                    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fanatics - Shoe Store</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Google font (the lab uses Poppins) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 4.7 (as in the lab) -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="container">
+        <!-- Logo + Menu -->
+        <div class="navbar">
+          <div class="logo">
+            <img src="images/logo-one.png" alt="Logo" width="125" />
+          </div>
+
+          <nav>
+            <ul id="MenuItems">
+              <li><a href="#">Home</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#brand-new">Brand New</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="#account">Account</a></li>
+            </ul>
+          </nav>
+
+          <a href="#cart" class="cart-link" aria-label="Cart">
+            <img src="images/cart.png" alt="Cart" width="25" height="25" />
+          </a>
+
+          <img
+            src="images/menu.png"
+            alt="Menu"
+            class="menu-icon"
+            onclick="menutoggle()"
+          />
+        </div>
+
+        <!-- Banner -->
+        <div class="row">
+          <div class="col-2">
+            <h1>Give Your Exercise<br />A New Mode!</h1>
+            <p>
+              Your goal is to better than yesterday. You can try to create something
+              new and keep it consistent everyday in achieving it.
+            </p>
+            <a href="#products" class="btn">Explore Now &#8594;</a>
+          </div>
+
+          <div class="col-2">
+            <img
+              src="images/all-sports-banner.png"
+              alt="All sports banner"
+              class="hero-img"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories">
+      <div class="small-container">
+        <div class="row">
+          <div class="col-3">
+            <img src="images/category-one.png" alt="Category 1" />
+          </div>
+          <div class="col-3">
+            <img src="images/category-2.jpg" alt="Category 2" />
+          </div>
+          <div class="col-3">
+            <img src="images/category4.jpg" alt="Category 3" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS DISPLAY -->
+    <div class="small-container" id="products">
+      <h2 class="title">Products Display</h2>
+
+      <div class="row">
+        <div class="col-4">
+          <img src="images/product-one.png" alt="Product 1" />
+          <h4>Red Polo Collar T-shirt</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-o"></i>
+          </div>
+          <p>$50.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-2.jpg" alt="Product 2" />
+          <h4>Black HRX Sports Shoes</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-half-o"></i>
+            <i class="fa fa-star-o"></i>
+          </div>
+          <p>$65.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-3.jpg" alt="Product 3" />
+          <h4>Grey Trackpants</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-half-o"></i>
+          </div>
+          <p>$35.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-four.png" alt="Product 4" />
+          <h4>Blue Printed T-shirt</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-o"></i>
+            <i class="fa fa-star-o"></i>
+          </div>
+          <p>$40.00</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAND NEW -->
+    <div class="small-container" id="brand-new">
+      <h2 class="title">Brand New</h2>
+
+      <div class="row">
+        <div class="col-4">
+          <img src="images/product-5.jpg" alt="Product 5" />
+          <h4>Grey Sneakers</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star-o"></i>
+          </div>
+          <p>$70.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-6.jpg" alt="Product 6" />
+          <h4>Black T-shirt</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i
+            ><i class="fa fa-star-o"></i>
+          </div>
+          <p>$45.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-7.jpg" alt="Product 7" />
+          <h4>HRX Cotton Socks</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star-half-o"></i>
+          </div>
+          <p>$12.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-8.jpg" alt="Product 8" />
+          <h4>Fossil Watch (Black)</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star-o"></i>
+          </div>
+          <p>$180.00</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-4">
+          <img src="images/product-9.jpg" alt="Product 9" />
+          <h4>Black Watch</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star-o"></i
+            ><i class="fa fa-star-o"></i>
+          </div>
+          <p>$155.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-10.jpg" alt="Product 10" />
+          <h4>Black HRX Shoes</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i
+            ><i class="fa fa-star-o"></i>
+          </div>
+          <p>$75.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-11.jpg" alt="Product 11" />
+          <h4>Grey Sneakers</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star-half-o"></i>
+          </div>
+          <p>$60.00</p>
+        </div>
+
+        <div class="col-4">
+          <img src="images/product-12.jpg" alt="Product 12" />
+          <h4>Black Trackpants</h4>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i
+            ><i class="fa fa-star"></i><i class="fa fa-star-o"></i
+            ><i class="fa fa-star-o"></i>
+          </div>
+          <p>$35.00</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFER / NEW PRODUCT AD -->
+    <div class="offer" id="contact">
+      <div class="small-container">
+        <div class="row">
+          <div class="col-2">
+            <!-- NOTE: your filename contains a space, so we use %20 -->
+            <img
+              src="images/exclusive%20Product.png"
+              class="offer-img"
+              alt="Exclusive Product"
+            />
+          </div>
+
+          <div class="col-2">
+            <p>Only Available In This Store</p>
+            <h1>Xiaomi Mi Smart Band 4</h1>
+            <small>
+              AMOLED color touch screen with better brightness and 40% more
+              viewable screen. Track your physical activity (including
+              swimming), monitor sleep &amp; more.
+            </small>
+            <a href="#" onclick="buyNow(); return false;" class="btn">Buy Now &#10132;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="testimonial">
+      <div class="small-container">
+        <div class="row">
+          <div class="col-3">
+            <i class="fa fa-quote-left"></i>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corrupti
+              consequuntur eveniet beatae aperiam atque? Voluptate quasi nihil
+              numquam expedita nisi.
+            </p>
+            <div class="rating">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-o"></i>
+            </div>
+            <img src="images/user-1.png" alt="User 1" />
+            <h3>Lucy Devison</h3>
+          </div>
+
+          <div class="col-3">
+            <i class="fa fa-quote-left"></i>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corrupti
+              consequuntur eveniet beatae aperiam atque? Voluptate quasi nihil
+              numquam expedita nisi.
+            </p>
+            <div class="rating">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-o"></i>
+              <i class="fa fa-star-o"></i>
+            </div>
+            <img src="images/user-2.png" alt="User 2" />
+            <h3>Brian Stacy</h3>
+          </div>
+
+          <div class="col-3">
+            <i class="fa fa-quote-left"></i>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corrupti
+              consequuntur eveniet beatae aperiam atque? Voluptate quasi nihil
+              numquam expedita nisi.
+            </p>
+            <div class="rating">
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-o"></i>
+            </div>
+            <img src="images/user-3.png" alt="User 3" />
+            <h3>Betty Jane</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANDS -->
+    <div class="brands">
+      <div class="small-container">
+        <div class="row">
+          <div class="col-5"><img src="images/logo-godrej.png" alt="Godrej" /></div>
+          <div class="col-5"><img src="images/logo-oppo.png" alt="Oppo" /></div>
+          <div class="col-5"><img src="images/logo-coca-cola.png" alt="Coca Cola" /></div>
+          <div class="col-5"><img src="images/logo-paypal.png" alt="PayPal" /></div>
+          <div class="col-5"><img src="images/logo-philips.png" alt="Philips" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer" id="account">
+      <div class="container">
+        <div class="row">
+          <div class="footer-col-1">
+            <h3>Download Our App</h3>
+            <p>Download App for Android and iOS mobile phone.</p>
+            <div class="app-logo">
+              <img src="images/play-store.png" alt="Play Store" />
+              <img src="images/app-store.png" alt="App Store" />
+            </div>
+          </div>
+
+          <div class="footer-col-2">
+            <img src="images/logo-one.png" alt="Footer Logo" />
+            <p>
+              Our purpose is to sustainably make the pleasure and benefits of
+              sports accessible to the many.
+            </p>
+          </div>
+
+          <div class="footer-col-3">
+            <h3>Useful Links</h3>
+            <ul>
+              <li>Coupons</li>
+              <li>Blog Post</li>
+              <li>Return Policy</li>
+              <li>Join Affiliate</li>
+            </ul>
+          </div>
+
+          <div class="footer-col-4">
+            <h3>Follow us</h3>
+            <ul>
+              <li>Facebook</li>
+              <li>Twitter</li>
+              <li>Instagram</li>
+              <li>YouTube</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr />
+        <p class="copyright">Copyright 2026 - Fanatics</p>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+  </body>
+</html>

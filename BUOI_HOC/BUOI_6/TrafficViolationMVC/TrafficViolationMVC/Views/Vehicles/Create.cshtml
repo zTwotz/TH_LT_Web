@@ -1,0 +1,76 @@
+@model TrafficViolationMVC.ViewModels.VehicleCreateViewModel
+
+@{
+    ViewData["Title"] = "Thêm vi phạm mới";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-plus-square"></i> Thêm vi phạm giao thông mới</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="BienSoXe" class="form-label fw-bold"></label>
+                                <input asp-for="BienSoXe" class="form-control border-primary" placeholder="Ví dụ: 59C1-12345" autocomplete="off" />
+                                <span asp-validation-for="BienSoXe" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="VehicleTypeId" class="form-label fw-bold"></label>
+                                <select asp-for="VehicleTypeId" class="form-select" asp-items="ViewBag.VehicleTypeId">
+                                    <option value="">-- Chọn loại phương tiện --</option>
+                                </select>
+                                <span asp-validation-for="VehicleTypeId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ThoiGianViPham" class="form-label fw-bold"></label>
+                            <input asp-for="ThoiGianViPham" class="form-control" type="datetime-local" />
+                            <span asp-validation-for="ThoiGianViPham" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NoiDung" class="form-label fw-bold"></label>
+                            <textarea asp-for="NoiDung" class="form-control" rows="3" placeholder="Mô tả chi tiết hành vi vi phạm..."></textarea>
+                            <span asp-validation-for="NoiDung" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ImageFiles" class="form-label fw-bold"></label>
+                            <input asp-for="ImageFiles" class="form-control" type="file" multiple accept=".jpg,.jpeg,.png" />
+                            <div class="form-text mt-2 small">Chọn nhiều ảnh cùng lúc để làm bằng chứng.</div>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                                <i class="bi bi-check-lg"></i> Xác nhận lưu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <div class="alert alert-primary py-2 small border-0">
+                    <i class="bi bi-info-circle-fill"></i> <strong>Lưu ý:</strong> Vi phạm do Admin tạo sẽ được đánh dấu là <strong>Đã xử lý</strong>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

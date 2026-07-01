@@ -1,0 +1,99 @@
+@model IEnumerable<TrafficViolationMVC.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Danh sách vi phạm";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="text-primary"><i class="bi bi-car-front"></i> Quản lý danh sách vi phạm</h1>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Thêm vi phạm mới
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 80px;">Ảnh</th>
+                            <th>@Html.DisplayNameFor(model => model.BienSoXe)</th>
+                            <th>@Html.DisplayNameFor(model => model.ThoiGianViPham)</th>
+                            <th>@Html.DisplayNameFor(model => model.NoiDung)</th>
+                            <th>@Html.DisplayNameFor(model => model.VehicleType)</th>
+                            <th>@Html.DisplayNameFor(model => model.TrangThai)</th>
+                            <th class="text-end">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model) {
+                            <tr>
+                                <td class="position-relative">
+                                    @{
+                                        var mainImg = item.VehicleImages?.FirstOrDefault(i => i.IsMain) 
+                                                     ?? item.VehicleImages?.FirstOrDefault();
+                                    }
+                                    @if (mainImg != null)
+                                    {
+                                        <img src="@mainImg.ImagePath" 
+                                             class="img-thumbnail" 
+                                             style="width: 60px; height: 60px; object-fit: cover;" 
+                                             alt="Violation Thumbnail" />
+                                        @if (item.VehicleImages!.Count > 1)
+                                        {
+                                            <span class="position-absolute top-0 end-0 badge rounded-pill bg-info mt-1 me-1">
+                                                +@(item.VehicleImages.Count - 1)
+                                            </span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-light text-center border rounded d-flex align-items-center justify-content-center" 
+                                             style="width: 60px; height: 60px;">
+                                            <i class="bi bi-image text-muted"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="fw-bold text-uppercase">@Html.DisplayFor(modelItem => item.BienSoXe)</td>
+                                <td>@item.ThoiGianViPham.ToString("HH:mm dd/MM/yyyy")</td>
+                                <td class="text-truncate" style="max-width: 250px;">@Html.DisplayFor(modelItem => item.NoiDung)</td>
+                                <td>@item.VehicleType?.Name</td>
+                                <td>
+                                    @if (item.TrangThai)
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Đã xử lý</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger"><i class="bi bi-exclamation-circle"></i> Chưa xử lý</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        @if (!item.TrangThai)
+                                        {
+                                            <a asp-action="Process" asp-route-id="@item.Id" class="btn btn-warning fw-bold">Xử lý</a>
+                                        }
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning">Sửa</a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info">Chi tiết</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Xóa</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    <i class="bi bi-info-circle"></i> Chưa có dữ liệu vi phạm nào trong hệ thống.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

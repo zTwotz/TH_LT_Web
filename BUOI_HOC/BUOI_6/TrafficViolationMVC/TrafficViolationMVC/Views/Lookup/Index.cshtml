@@ -1,0 +1,102 @@
+@model TrafficViolationMVC.ViewModels.LookupViewModel
+
+@{
+    ViewData["Title"] = "Tra cứu vi phạm";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-primary"><i class="bi bi-search"></i> Tra cứu vi phạm giao thông</h1>
+                <p class="text-muted">Nhập biển số xe để kiểm tra lịch sử vi phạm của phương tiện.</p>
+            </div>
+
+            <!-- Search Form -->
+            <div class="card shadow-sm border-0 mb-4 bg-light">
+                <div class="card-body p-4">
+                    <form asp-action="Index" method="get" class="row g-3">
+                        <div class="col-sm-9">
+                            <input name="bienSo" 
+                                   value="@Model.SearchPlate" 
+                                   class="form-control form-control-lg border-primary shadow-sm" 
+                                   placeholder="Ví dụ: 59C1-12345" 
+                                   autocomplete="off" 
+                                   required />
+                        </div>
+                        <div class="col-sm-3 d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="bi bi-search-heart"></i> Tra cứu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @if (Model.HasSearched)
+            {
+                <hr class="my-4" />
+
+                @if (Model.Violations != null && Model.Violations.Any())
+                {
+                    <h3 class="mb-4 text-secondary"><i class="bi bi-info-circle"></i> Kết quả tìm thấy cho: <span class="text-primary">@Model.SearchPlate</span></h3>
+                    
+                    @foreach (var v in Model.Violations)
+                    {
+                        <div class="card mb-4 shadow border-0 overflow-hidden">
+                            <div class="row g-0">
+                                <div class="col-md-4 bg-light d-flex align-items-center justify-content-center border-end">
+                                    @if (v.VehicleImages != null && v.VehicleImages.Any())
+                                    {
+                                        <img src="@v.VehicleImages.First().ImagePath" 
+                                             class="img-fluid rounded-start h-100 w-100" 
+                                             style="object-fit: cover; max-height: 250px;" 
+                                             alt="Phim anh vi pham" />
+                                    }
+                                    else
+                                    {
+                                        <div class="text-muted text-center p-4">
+                                            <i class="bi bi-image-alt display-2"></i>
+                                            <p class="mb-0">Chưa có ảnh</p>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <h4 class="card-title text-uppercase fw-bold text-primary mb-0">@v.BienSoXe</h4>
+                                            <span class="badge @(v.TrangThai ? "bg-success" : "bg-danger")">
+                                                @(v.TrangThai ? "Đã xử lý" : "Chưa xử lý")
+                                            </span>
+                                        </div>
+                                        
+                                        <div class="row mb-2">
+                                            <div class="col-sm-4 text-muted">Thời gian:</div>
+                                            <div class="col-sm-8 fw-semibold">@v.ThoiGianViPham.ToString("HH:mm - dd/MM/yyyy")</div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-sm-4 text-muted">Loại xe:</div>
+                                            <div class="col-sm-8">@v.VehicleType?.Name</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4 text-muted">Nội dung:</div>
+                                            <div class="col-sm-8 text-dark">@v.NoiDung</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-danger shadow-sm border-0 py-4 text-center mt-4">
+                        <i class="bi bi-exclamation-triangle-fill display-4 mb-3 d-block"></i>
+                        <h4 class="alert-heading fw-bold">Không tìm thấy kết quả!</h4>
+                        <p class="mb-0">Không có dữ liệu vi phạm nào liên quan đến biển số <strong>@Model.SearchPlate</strong> trong hệ thống.</p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

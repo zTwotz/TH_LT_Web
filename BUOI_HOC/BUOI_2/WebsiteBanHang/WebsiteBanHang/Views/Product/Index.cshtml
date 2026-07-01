@@ -1,0 +1,30 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Product>
+
+@{
+    ViewData["Title"] = "Sản Phẩm";
+}
+
+<h2 class="mb-4">Danh sách sản phẩm</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/no-image.png" : product.ImageUrl)"
+                     class="card-img-top"
+                     alt="@product.Name"
+                     style="height:320px; object-fit:contain;" />
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">@product.Description</p>
+                    <p class="card-text fw-bold">Giá: $@product.Price</p>
+
+                    <a asp-action="Display" asp-route-id="@product.Id" class="btn btn-info btn-sm text-white">Xem</a>
+                    <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning btn-sm">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger btn-sm">Xóa</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

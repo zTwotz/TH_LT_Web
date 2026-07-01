@@ -1,0 +1,41 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang Chủ";
+}
+
+<div class="row">
+    <div class="col-md-9" id="products">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/no-image.png" : product.ImageUrl)"
+                             class="card-img-top"
+                             alt="@product.Name"
+                             style="height:320px; object-fit:contain;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">@product.Description</p>
+                            <p class="card-text fw-bold">Giá: $@product.Price</p>
+                            <a href="#" class="btn btn-primary">Mua Ngay</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="bg-primary text-white p-3 rounded shadow-sm">
+            <h5>Social Media</h5>
+            <ul class="list-unstyled mb-0">
+                <li><a class="text-white text-decoration-none" href="#">Facebook</a></li>
+                <li><a class="text-white text-decoration-none" href="#">Twitter</a></li>
+                <li><a class="text-white text-decoration-none" href="#">Instagram</a></li>
+                <li><a class="text-white text-decoration-none" href="#">LinkedIn</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
