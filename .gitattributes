@@ -1,0 +1,5 @@
+DOC/*.pdf linguist-generated=true
+BUOI_HOC/**/*.pdf/**/*.pdf linguist-generated=true
+WebsiteBanHang/wwwroot/**/*.png linguist-generated=true
+WebsiteBanHang/wwwroot/lib/**/*.css linguist-generated=true
+WebsiteBanHang/wwwroot/lib/**/*.js linguist-generated=true
